@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sri Harsha Joshi — AI/ML Engineer</title>
+<meta name="description" content="Sri Harsha Joshi — AI/ML Engineer. I build machine learning systems that run in production: real-time inference, MLOps, fraud detection, LLMs on AWS." />
+<link rel="stylesheet" href="styles.css" />
+<meta name="ext-resource-dependency" content="assets/portfolio/headshot.jpg" data-resource-id="headshot" />
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--font-body);
+    color:var(--text-body);
+    background:transparent;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    position:relative;
+  }
+  /* fixed REAL photographic depth + warm sunset glows behind everything.
+     Wash is kept light so the frosted-glass panels actually read against it. */
+  .page-bg{position:fixed;inset:0;z-index:-2;overflow:hidden;background:#dde5ea}
+  .page-bg .photo{
+    position:absolute;inset:-5%;
+    background:url('assets/portfolio/milwaukee.jpg') center 38%/cover no-repeat;
+    filter:blur(1.5px) saturate(104%);
+    transform:scale(1.03);
+    animation:sh-bg-drift 38s var(--ease-in-out) infinite;
+  }
+  /* Light, cool wash: skyline reads softly at the top, cleaner going down so glass panels stay legible */
+  .page-bg .wash{
+    position:absolute;inset:0;
+    background:
+      radial-gradient(1200px 680px at 88% -12%, rgba(79,107,255,.10), transparent 58%),
+      linear-gradient(180deg, rgba(247,250,252,.34) 0%, rgba(248,250,252,.72) 46%, rgba(249,251,252,.82) 100%);
+  }
+  @media(prefers-reduced-motion:reduce){ .page-bg .photo{animation:none} }
+
+  a{color:inherit;text-decoration:none}
+
+  /* === Glass UI: ~90% transparent blocks (≈10% fill), heavier frost for legibility === */
+  :root{
+    --glass-white:        rgba(255,255,255,0.10);
+    --glass-white-strong: rgba(255,255,255,0.14);
+    --glass-white-faint:  rgba(255,255,255,0.06);
+    --glass-border:       rgba(255,255,255,0.55);
+    --glass-blur:         blur(24px) saturate(135%);
+    --glass-blur-strong:  blur(40px) saturate(150%);
+
+    /* === Cool electric palette (recolour: blue → cyan) === */
+    --sunset-50:  #eef3ff;
+    --sunset-100: #dce6ff;
+    --sunset-200: #bcd1ff;
+    --sunset-300: #8aa6ff;
+    --sunset-400: #5b78ff;
+    --sunset-500: #4258e8;
+    --sunset-600: #3344cf;
+    --sunset-700: #2a39a8;
+    --amber-300:  #67e8f9;
+    --amber-400:  #22d3ee;
+    --grad-sunset: linear-gradient(120deg, #4f6bff 0%, #27c7e6 100%);
+    --glow-sunset: 0 8px 28px rgba(79,107,255,0.40);
+    --focus-ring:  rgba(91,120,255,0.45);
+  }
+  ::selection{background:var(--sunset-300);color:var(--neutral-900)}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+  .mono{font-family:var(--font-mono)}
+
+  .eyebrow{
+    font-family:var(--font-mono);font-size:12px;letter-spacing:var(--tracking-caps);text-transform:uppercase;
+    color:var(--text-accent);display:inline-flex;align-items:center;gap:10px;font-weight:600;
+  }
+  .eyebrow::before{content:"";width:22px;height:1.5px;background:var(--sunset-300);border-radius:2px}
+
+  /* ---------- floating glass nav ---------- */
+  .navwrap{position:sticky;top:18px;z-index:50;display:flex;justify-content:center;padding:0 16px;pointer-events:none}
+  header.bar{
+    pointer-events:auto;width:100%;max-width:980px;
+    display:flex;align-items:center;justify-content:space-between;gap:20px;
+    padding:11px 12px 11px 22px;
+    background:var(--glass-white);
+    backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+    border:1px solid var(--glass-border);
+    box-shadow:var(--shadow-glass);
+    border-radius:var(--radius-pill);
+  }
+  .brand{display:flex;align-items:center;gap:11px;font-family:var(--font-display);font-size:15px;letter-spacing:-.01em;font-weight:700;color:var(--text-strong)}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--grad-sunset);box-shadow:0 0 0 0 var(--sunset-400);animation:pulse 2.6s infinite}
+  .brand .sub{color:var(--text-muted);font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.04em}
+  .navlinks{display:flex;align-items:center;gap:8px;font-family:var(--font-body);font-size:14px;font-weight:600}
+  .navlinks a{color:var(--text-body);transition:color .2s;padding:8px 12px;border-radius:var(--radius-pill)}
+  .navlinks a:hover{color:var(--text-accent)}
+  .navlinks .ask{
+    color:#fff;background:var(--grad-sunset);box-shadow:var(--glow-sunset);transition:transform .15s;
+  }
+  .navlinks .ask:hover{transform:translateY(-1px);color:#fff}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(79,107,255,.5)}70%{box-shadow:0 0 0 9px rgba(79,107,255,0)}100%{box-shadow:0 0 0 0 rgba(79,107,255,0)}}
+  @media(max-width:760px){.navlinks a:not(.ask){display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{padding:74px 0 44px;position:relative}
+  .hero-inner{max-width:790px}
+
+  /* compact, cropped headshot — small, clean, 3D floating + ring glow */
+  .headshot{position:relative;width:150px;height:150px;margin-bottom:26px;perspective:700px;transform-style:preserve-3d}
+  .headshot .hs-img{width:150px;height:150px;border-radius:50%;overflow:hidden;border:3px solid rgba(255,255,255,.85);box-shadow:var(--shadow-glass-lg);background:var(--glass-white);animation:sh-float3d 6.5s var(--ease-in-out) infinite;transform-style:preserve-3d}
+  .headshot::before{content:"";position:absolute;inset:-10px;border-radius:50%;background:var(--grad-sunset);filter:blur(22px);opacity:.32;z-index:-1;animation:sh-float3d 6.5s var(--ease-in-out) infinite}
+  .headshot .hs-img img{width:100%;height:100%;object-fit:cover;display:block}
+  .headshot .srings{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+  .headshot .srings i{position:absolute;width:100%;height:100%;border:2px solid var(--sunset-400);border-radius:50%;opacity:0}
+  #heroPortrait.speaking .srings i{animation:sring 1.9s ease-out infinite}
+  #heroPortrait.speaking .srings i:nth-child(2){animation-delay:.63s}
+  #heroPortrait.speaking .srings i:nth-child(3){animation-delay:1.26s}
+
+  .hero-inner h1{
+    font-family:var(--font-display);font-weight:800;line-height:1.03;letter-spacing:-.035em;
+    font-size:clamp(40px,6.2vw,68px);margin:18px 0 0;color:var(--text-strong);text-wrap:balance;
+  }
+  .hero-inner h1 .glow{color:transparent;background:var(--grad-sunset);-webkit-background-clip:text;background-clip:text}
+  .hero-inner .lede{
+    margin-top:22px;max-width:620px;font-size:18.5px;color:var(--text-body);line-height:1.62;
+  }
+  .status{
+    display:inline-flex;align-items:center;gap:9px;margin-top:24px;
+    font-family:var(--font-mono);font-size:11.5px;letter-spacing:.14em;color:var(--success-500);font-weight:600;
+    border:1px solid rgba(47,158,107,.28);background:var(--success-50);padding:7px 14px;border-radius:var(--radius-pill);
+  }
+  .status .led{width:7px;height:7px;border-radius:50%;background:var(--success-500);box-shadow:0 0 8px var(--success-500);animation:pulse2 2.2s infinite}
+  @keyframes pulse2{0%,100%{opacity:1}50%{opacity:.35}}
+
+  .cta-row{display:flex;flex-wrap:wrap;gap:13px;margin-top:26px}
+  .btn{
+    font-family:var(--font-body);font-size:15px;font-weight:600;letter-spacing:-.01em;padding:13px 22px;border-radius:var(--radius-md);
+    border:1px solid var(--glass-border);color:var(--text-strong);
+    background:var(--glass-white-strong);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+    box-shadow:var(--shadow-sm);transition:transform .18s var(--ease-out),box-shadow .2s;
+    display:inline-flex;align-items:center;gap:9px;cursor:pointer;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--grad-sunset);color:#fff;border-color:transparent;box-shadow:var(--glow-sunset)}
+  .btn.primary:hover{box-shadow:0 12px 36px rgba(79,107,255,.42);transform:translateY(-2px)}
+  .btn.ghost{background:transparent;border-color:transparent;box-shadow:none;color:var(--text-body)}
+  .btn.ghost:hover{color:var(--text-accent);box-shadow:none}
+
+  /* telemetry strip */
+  .telemetry{
+    margin-top:52px;border-radius:var(--radius-lg);overflow:hidden;
+    background:var(--glass-white-strong);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+    border:1px solid var(--glass-border);box-shadow:var(--shadow-glass);
+  }
+  .tele-head{display:flex;align-items:center;justify-content:space-between;padding:13px 20px;border-bottom:1px solid var(--border-subtle);font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;color:var(--text-muted);text-transform:uppercase;font-weight:600}
+  .tele-head .stream{color:var(--text-accent);display:inline-flex;align-items:center;gap:7px}
+  .tele-head .stream::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--sunset-400);box-shadow:0 0 6px var(--sunset-400);animation:pulse2 1.8s infinite}
+  .spark{display:block;width:100%;height:46px}
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr)}
+  @media(max-width:760px){.metrics{grid-template-columns:repeat(2,1fr)}}
+  .metric{padding:22px 22px;border-right:1px solid var(--border-subtle);border-top:1px solid var(--border-subtle)}
+  .metric:nth-child(4n){border-right:0}
+  @media(max-width:760px){.metric:nth-child(2n){border-right:0}}
+  .metric .num{font-family:var(--font-display);font-weight:800;font-size:30px;letter-spacing:-.02em;color:var(--text-strong)}
+  .metric .num .u{color:transparent;background:var(--grad-sunset);-webkit-background-clip:text;background-clip:text}
+  .metric .lbl{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:var(--text-muted);margin-top:7px;text-transform:uppercase}
+
+  /* ---------- generic section ---------- */
+  .sec{padding:84px 0;position:relative}
+  .sec-head{margin-bottom:42px;max-width:720px}
+  .sec-head h2{font-family:var(--font-display);font-weight:800;font-size:clamp(28px,4vw,44px);letter-spacing:-.03em;margin-top:16px;line-height:1.06;color:var(--text-strong)}
+  .sec-head p{margin-top:16px;color:var(--text-body);font-size:17px;max-width:620px}
+
+  /* glass card shared */
+  .glass{
+    background:var(--glass-white-strong);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+    border:1px solid var(--glass-border);box-shadow:var(--shadow-glass);border-radius:var(--radius-lg);
+  }
+
+  /* about prose */
+  .prose{max-width:820px;font-size:18.5px;line-height:1.74;color:var(--text-body);
+    background:var(--glass-white-strong);backdrop-filter:var(--glass-blur-strong);-webkit-backdrop-filter:var(--glass-blur-strong);
+    border:1px solid var(--glass-border);box-shadow:var(--shadow-glass);border-radius:var(--radius-lg);padding:34px 40px}
+  @media(max-width:600px){.prose{padding:24px 22px}}
+  .prose p{margin-bottom:20px}
+  .prose strong{color:var(--text-strong);font-weight:700}
+  .prose .hl{color:var(--text-accent);font-weight:700}
+
+  /* experience */
+  .xp{display:flex;flex-direction:column;gap:18px}
+  .xp-card{
+    border-radius:var(--radius-lg);overflow:hidden;
+    background:var(--glass-white-strong);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+    border:1px solid var(--glass-border);box-shadow:var(--shadow-glass);
+    transition:transform .25s var(--ease-out),box-shadow .25s;
+  }
+  .xp-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-glass-lg)}
+  .xp-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;padding:24px 26px 0}
+  .xp-role{font-family:var(--font-display);font-weight:700;font-size:22px;letter-spacing:-.02em;color:var(--text-strong)}
+  .xp-role span{color:var(--text-accent)}
+  .xp-date{font-family:var(--font-mono);font-size:12px;letter-spacing:.05em;color:var(--text-muted)}
+  .xp-lead{padding:10px 26px 0;color:var(--text-body);font-size:16.5px;line-height:1.62;max-width:780px}
+  .xp-res{display:flex;flex-wrap:wrap;gap:8px;padding:18px 26px 26px}
+  .chip{
+    font-family:var(--font-mono);font-size:11.5px;letter-spacing:.01em;color:var(--text-body);
+    border:1px solid var(--border-subtle);background:var(--neutral-50);padding:8px 13px;border-radius:var(--radius-sm);
+  }
+  .chip b{color:var(--text-accent);font-weight:700}
+
+  /* projects */
+  .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:920px){.proj-grid{grid-template-columns:1fr}}
+  .proj{
+    border-radius:var(--radius-lg);padding:26px;display:flex;flex-direction:column;
+    background:var(--glass-white-strong);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+    border:1px solid var(--glass-border);box-shadow:var(--shadow-glass);
+    transition:transform .25s var(--ease-out),box-shadow .25s;position:relative;overflow:hidden;
+  }
+  .proj:hover{transform:translateY(-4px);box-shadow:var(--shadow-glass-lg)}
+  .proj .idx{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;color:var(--text-accent);font-weight:600}
+  .proj h3{font-family:var(--font-display);font-weight:700;font-size:21px;letter-spacing:-.02em;margin:14px 0 0;line-height:1.2;color:var(--text-strong)}
+  .proj .big{font-family:var(--font-display);font-weight:800;font-size:36px;margin:18px 0 4px;letter-spacing:-.02em;color:transparent;background:var(--grad-sunset);-webkit-background-clip:text;background-clip:text;width:max-content}
+  .proj .biglbl{font-family:var(--font-mono);font-size:11px;letter-spacing:.05em;color:var(--text-muted);text-transform:uppercase}
+  .proj p{color:var(--text-body);font-size:15.5px;line-height:1.6;margin-top:14px;flex:1}
+  .proj .stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+  .proj .stack span{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.01em;color:var(--text-muted);border:1px solid var(--border-subtle);background:var(--neutral-50);padding:5px 9px;border-radius:6px}
+  .proj .link{margin-top:18px;font-family:var(--font-body);font-weight:600;font-size:14px;color:var(--text-accent);display:inline-flex;align-items:center;gap:8px;transition:gap .2s}
+  .proj .link:hover{gap:13px}
+  .proj .link svg{width:15px;height:15px}
+
+  /* skills */
+  .skill-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  @media(max-width:760px){.skill-grid{grid-template-columns:1fr}}
+  .skill-cat{border-radius:var(--radius-md);background:var(--glass-white);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);box-shadow:var(--shadow-sm);padding:22px 24px}
+  .skill-cat h4{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-accent);margin-bottom:14px;font-weight:600}
+  .skill-cat .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .skill-cat .tags span{font-size:13.5px;color:var(--text-body);border:1px solid var(--border-subtle);background:var(--neutral-50);padding:6px 12px;border-radius:var(--radius-sm);font-family:var(--font-body);font-weight:500}
+
+  /* chatbot */
+  .chat-shell{
+    border-radius:var(--radius-xl);overflow:hidden;max-width:860px;
+    background:var(--glass-white-strong);backdrop-filter:var(--glass-blur-strong);-webkit-backdrop-filter:var(--glass-blur-strong);
+    border:1px solid var(--glass-border);box-shadow:var(--shadow-glass-lg);
+  }
+  .chat-head{display:flex;align-items:center;gap:13px;padding:16px 20px;border-bottom:1px solid var(--border-subtle);background:var(--glass-white)}
+  .chat-head .av{width:40px;height:40px;border-radius:50%;overflow:hidden;border:2px solid #fff;box-shadow:var(--shadow-sm);flex:0 0 auto;position:relative}
+  .chat-head .av img{width:100%;height:100%;object-fit:cover}
+  .chat-head .meta{flex:1;min-width:0}
+  .chat-head .meta .n{font-family:var(--font-display);font-weight:700;font-size:15.5px;color:var(--text-strong)}
+  .chat-head .meta .s{font-family:var(--font-mono);font-size:11px;color:var(--success-500);letter-spacing:.05em;display:flex;align-items:center;gap:6px;margin-top:2px}
+  .chat-head .meta .s .led{width:6px;height:6px;border-radius:50%;background:var(--success-500);box-shadow:0 0 6px var(--success-500);animation:pulse2 2.2s infinite}
+
+  .chat-log{height:420px;overflow-y:auto;padding:22px 20px;display:flex;flex-direction:column;gap:16px;scroll-behavior:smooth}
+  .chat-log::-webkit-scrollbar{width:8px}.chat-log::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:4px}
+  .msg{display:flex;gap:11px;max-width:88%}
+  .msg .bub{padding:13px 16px;border-radius:16px;font-size:15.5px;line-height:1.55}
+  .msg.bot{align-self:flex-start}
+  .msg.bot .av{width:30px;height:30px;border-radius:50%;overflow:hidden;flex:0 0 auto;border:1.5px solid #fff;box-shadow:var(--shadow-xs)}
+  .msg.bot .av img{width:100%;height:100%;object-fit:cover}
+  .msg.bot .bub{background:#fff;border:1px solid var(--border-subtle);border-top-left-radius:5px;color:var(--text-body);box-shadow:var(--shadow-xs)}
+  .msg.user{align-self:flex-end;flex-direction:row-reverse}
+  .msg.user .bub{background:var(--grad-sunset);color:#fff;border-top-right-radius:5px;font-weight:500;box-shadow:var(--glow-sunset)}
+  .msg .bub p{margin:0 0 8px}.msg .bub p:last-child{margin:0}
+  .msg .bub strong{font-weight:700}
+
+  .typing{display:flex;gap:5px;align-items:center;padding:4px 2px}
+  .typing span{width:7px;height:7px;border-radius:50%;background:var(--text-faint);animation:blink 1.3s infinite}
+  .typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
+  @keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 14px}
+  .chips button{
+    font-family:var(--font-body);font-size:13px;font-weight:600;letter-spacing:0;color:var(--text-accent);
+    border:1px solid var(--sunset-200);background:var(--sunset-50);padding:8px 14px;border-radius:var(--radius-pill);cursor:pointer;transition:all .2s;
+  }
+  .chips button:hover{background:var(--sunset-100);transform:translateY(-1px)}
+  .chat-input{display:flex;gap:10px;padding:14px 16px;border-top:1px solid var(--border-subtle);background:var(--glass-white)}
+  .chat-input input{
+    flex:1;background:#fff;border:1.5px solid var(--border-strong);border-radius:var(--radius-md);color:var(--text-strong);
+    font-family:var(--font-body);font-size:15px;padding:12px 16px;outline:none;transition:border-color .2s,box-shadow .2s;
+  }
+  .chat-input input:focus{border-color:var(--sunset-400);box-shadow:0 0 0 4px var(--focus-ring)}
+  .chat-input input::placeholder{color:var(--text-faint)}
+  .chat-input button{
+    background:var(--grad-sunset);color:#fff;border:0;border-radius:var(--radius-md);padding:0 20px;cursor:pointer;
+    font-family:var(--font-body);font-size:14px;font-weight:600;display:flex;align-items:center;gap:7px;transition:transform .15s;box-shadow:var(--glow-sunset)
+  }
+  .chat-input button:hover{transform:translateY(-1px)}
+  .chat-input button:disabled{opacity:.45;cursor:default;transform:none}
+  .chat-note{font-family:var(--font-mono);font-size:11px;color:var(--text-muted);margin-top:16px;letter-spacing:.02em}
+
+  .vbtn{margin-left:auto;background:var(--glass-white-strong);border:1px solid var(--glass-border);color:var(--text-strong);width:40px;height:40px;border-radius:var(--radius-md);cursor:pointer;font-size:16px;flex:0 0 auto;transition:border-color .2s,transform .15s;line-height:1;box-shadow:var(--shadow-xs)}
+  .vbtn:hover{border-color:var(--sunset-300);transform:translateY(-1px)}
+  .vbtn.off{filter:grayscale(1);opacity:.6}
+  .chat-head .av.speaking::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--sunset-400);animation:sring 1.6s ease-out infinite}
+  .chat-head .av.speaking::before{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--sunset-400);animation:sring 1.6s ease-out infinite;animation-delay:.55s}
+  @keyframes sring{0%{transform:scale(.78);opacity:.6}100%{transform:scale(1.3);opacity:0}}
+
+  .pic{display:inline-block;font-size:10px;transform:translateY(-1px)}
+
+  /* contact / footer */
+  .contact-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:start}
+  @media(max-width:760px){.contact-grid{grid-template-columns:1fr;gap:28px}}
+  .contact-grid h2{font-family:var(--font-display);font-weight:800;font-size:clamp(30px,5vw,52px);letter-spacing:-.03em;line-height:1.04;color:var(--text-strong)}
+  .contact-grid h2 .glow{color:transparent;background:var(--grad-sunset);-webkit-background-clip:text;background-clip:text}
+  .contact-grid .sub{color:var(--text-body);margin-top:18px;max-width:460px;font-size:17px}
+  .links{display:flex;flex-direction:column;gap:11px;margin-top:6px}
+  .lk{
+    display:flex;align-items:center;gap:13px;border-radius:var(--radius-md);padding:15px 18px;
+    background:var(--glass-white-strong);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+    border:1px solid var(--glass-border);box-shadow:var(--shadow-sm);transition:transform .2s var(--ease-out),box-shadow .2s;font-family:var(--font-mono);font-size:13.5px;
+  }
+  .lk:hover{transform:translateX(4px);box-shadow:var(--shadow-md)}
+  .lk .ic{width:18px;height:18px;color:var(--text-accent);flex:0 0 auto}
+  .lk .ic svg{width:18px;height:18px}
+  .lk .t{color:var(--text-muted);min-width:74px;letter-spacing:.06em;text-transform:uppercase;font-size:11px}
+  .lk .v{color:var(--text-strong);font-weight:500}
+
+  footer{border-top:1px solid var(--border-subtle);padding:30px 0;text-align:center;margin-top:20px}
+  footer .f{font-family:var(--font-mono);font-size:11.5px;color:var(--text-muted);letter-spacing:.04em}
+
+  /* reveal — scroll-driven 3D spiral (JS owns transform + opacity) */
+  .reveal{will-change:transform,opacity;backface-visibility:hidden}
+  .proj-grid,.xp,.skill-grid{perspective:1300px}
+
+  /* === interactive buttons: shine sweep + ripple + magnetic === */
+  .btn,.chips button,.chat-input button,.navlinks .ask{position:relative;overflow:hidden;isolation:isolate}
+  .btn::after,.navlinks .ask::after{content:"";position:absolute;inset:0;left:-140%;width:62%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);transform:skewX(-18deg);transition:left .65s var(--ease-out);pointer-events:none;z-index:1}
+  .btn:hover::after,.navlinks .ask:hover::after{left:150%}
+  .rippler{position:absolute;border-radius:50%;background:rgba(255,255,255,.42);transform:translate(-50%,-50%) scale(0);pointer-events:none;z-index:1;animation:rip .62s var(--ease-out) forwards}
+  .chips button .rippler{background:rgba(91,120,255,.22)}
+  @keyframes rip{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+
+  /* 3D tilt cards (driven by JS pointer parallax) */
+  .proj,.xp-card{transform-style:preserve-3d;will-change:transform}
+  .proj .idx,.proj h3,.proj .big{transform:translateZ(28px)}
+  @keyframes sh-float3d{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .reveal{opacity:1;transform:none}
+    .headshot .hs-img,.headshot::before{animation:none!important}
+  }
+  :focus-visible{outline:2px solid var(--sunset-400);outline-offset:3px;border-radius:4px}
+
+  /* ===== cinematic 3D intro ===== */
+  .navwrap, main, footer{transition:opacity .9s var(--ease-out)}
+  body.intro-active{overflow:hidden}
+  body.intro-active .navwrap, body.intro-active main, body.intro-active footer{opacity:0}
+
+  #intro{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;overflow:hidden;perspective:1300px;background:#dde5ea}
+  #intro .ibg{position:absolute;inset:-6%;background:url('assets/portfolio/milwaukee.jpg') center 40%/cover no-repeat;filter:blur(7px) brightness(1.02) saturate(1.06);transform:scale(1.14);will-change:transform,filter;transition:transform 4s var(--ease-in-out),filter 4s ease}
+  #intro.zoom .ibg{transform:scale(1.03);filter:blur(2px) brightness(1.06) saturate(1.04)}
+  #intro .iveil{position:absolute;inset:0;background:radial-gradient(1100px 760px at 50% 44%, rgba(79,107,255,.14), transparent 62%), linear-gradient(180deg, rgba(247,250,252,.52) 0%, rgba(248,250,252,.74) 60%, rgba(249,251,252,.8) 100%);z-index:1}
+  /* drifting starfield grid for depth */
+  #intro .igrid{position:absolute;inset:-20%;z-index:1;opacity:.5;background-image:radial-gradient(rgba(79,107,255,.28) 1px, transparent 1.4px);background-size:46px 46px;transform:perspective(600px) rotateX(62deg) translateY(0);transform-origin:50% 100%;animation:grid-fly 9s linear infinite;mask-image:radial-gradient(ellipse 60% 55% at 50% 60%, #000 30%, transparent 75%);-webkit-mask-image:radial-gradient(ellipse 60% 55% at 50% 60%, #000 30%, transparent 75%)}
+  @keyframes grid-fly{from{background-position:0 0}to{background-position:0 46px}}
+
+  /* scene system: each scene is a stacked 3D layer */
+  .scene{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 26px;opacity:0;pointer-events:none;transform-style:preserve-3d;will-change:transform,opacity}
+  .scene.in{opacity:1}
+  .scene.out{opacity:0}
+  /* enter from far away (toward camera), exit by flying past camera */
+  .scene[data-anim="push"]{transform:translateZ(-680px) scale(.6)}
+  .scene[data-anim="push"].in{transform:translateZ(0) scale(1);transition:transform 1.9s var(--ease-out),opacity 1.4s ease}
+  .scene[data-anim="push"].out{transform:translateZ(520px) scale(1.38);transition:transform 1.8s var(--ease-in-out),opacity 1.3s ease}
+
+  .intro-inner{position:relative;z-index:2;text-align:center;transform-style:preserve-3d}
+  .intro-eyebrow{font-family:var(--font-mono);font-size:13px;letter-spacing:.5em;text-transform:uppercase;color:var(--text-accent);font-weight:600;opacity:0;transform:translateY(10px)}
+  .intro-eyebrow.on{opacity:1;transform:none;transition:opacity .9s ease,transform .9s ease}
+  .intro-name{font-family:var(--font-display);font-weight:800;letter-spacing:-.035em;line-height:1;color:var(--text-strong);font-size:clamp(42px,9vw,112px);margin:20px 0 0;display:flex;flex-wrap:wrap;justify-content:center;transform-style:preserve-3d}
+  .intro-name .ltr{display:inline-block;white-space:pre;will-change:transform,opacity;transform-style:preserve-3d;text-shadow:0 10px 32px rgba(79,107,255,.2)}
+  .intro-role{margin-top:22px;font-family:var(--font-display);font-weight:700;font-size:clamp(17px,2.6vw,32px);letter-spacing:-.01em;background:var(--grad-sunset);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;transform:translateY(12px) scale(.96)}
+  .intro-role.on{opacity:1;transform:none;transition:opacity 1s ease .1s,transform 1s var(--ease-out) .1s}
+
+  /* tagline scene */
+  .scene-tag{font-family:var(--font-display);font-weight:800;color:var(--text-strong);letter-spacing:-.03em;line-height:1.08;font-size:clamp(30px,5.4vw,62px);max-width:14ch}
+  .scene-tag .em{background:var(--grad-sunset);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .scene-sub{margin-top:20px;font-family:var(--font-mono);font-size:clamp(12px,1.5vw,15px);letter-spacing:.22em;text-transform:uppercase;color:var(--text-muted)}
+
+  /* highlight reel scene */
+  .reel{display:flex;flex-direction:column;gap:18px;align-items:center;transform-style:preserve-3d}
+  .reel-label{font-family:var(--font-mono);font-size:12px;letter-spacing:.4em;text-transform:uppercase;color:var(--text-accent);font-weight:600;margin-bottom:6px}
+  .reel-item{font-family:var(--font-display);font-weight:800;letter-spacing:-.03em;color:var(--text-strong);font-size:clamp(28px,5vw,58px);line-height:1;opacity:0;transform:translateZ(-220px) translateY(28px) rotateX(40deg);transition:opacity .7s ease,transform .9s var(--ease-out)}
+  .reel-item .stat{display:block;margin-top:8px;font-family:var(--font-mono);font-size:clamp(12px,1.6vw,16px);letter-spacing:.12em;font-weight:500;background:var(--grad-sunset);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .reel-item.on{opacity:1;transform:translateZ(0) translateY(0) rotateX(0)}
+
+  .intro-skip{position:absolute;bottom:28px;right:28px;z-index:4;font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;color:var(--text-strong);background:rgba(255,255,255,.55);border:1px solid var(--glass-border);padding:9px 16px;border-radius:var(--radius-pill);cursor:pointer;backdrop-filter:blur(8px);transition:background .2s,color .2s}
+  .intro-skip:hover{background:rgba(255,255,255,.82)}
+  .intro-progress{position:absolute;bottom:0;left:0;height:3px;z-index:4;width:0;background:var(--grad-sunset);box-shadow:0 0 12px rgba(79,107,255,.6)}
+  #intro.done{animation:intro-out 1s var(--ease-out) forwards}
+  @keyframes intro-out{to{opacity:0;transform:scale(1.16);visibility:hidden}}
+</style>
+</head>
+<body>
+
+<template id="__bundler_thumbnail" data-bg-color="#0a0f1e">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="g" x1="0" y1="0" x2="1200" y2="800" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#4f6bff"/><stop offset="1" stop-color="#27c7e6"/>
+      </linearGradient>
+    </defs>
+    <rect width="1200" height="800" fill="#0a0f1e"/>
+    <circle cx="600" cy="330" r="120" fill="none" stroke="url(#g)" stroke-width="10"/>
+    <circle cx="600" cy="330" r="60" fill="url(#g)" opacity="0.85"/>
+    <text x="600" y="540" text-anchor="middle" font-family="Sora, sans-serif" font-size="72" font-weight="800" letter-spacing="-2" fill="#ffffff">Sri Harsha Joshi</text>
+    <text x="600" y="600" text-anchor="middle" font-family="monospace" font-size="26" letter-spacing="6" fill="#67e8f9">AI / ML ENGINEER</text>
+  </svg>
+</template>
+
+<div id="intro">
+  <div class="ibg"></div>
+  <div class="igrid"></div>
+  <div class="iveil"></div>
+
+  <!-- Scene 1 — name + role -->
+  <div class="scene" data-anim="push" id="scene1">
+    <div class="intro-inner">
+      <div class="intro-eyebrow" id="introEyebrow">Portfolio</div>
+      <h1 class="intro-name" id="introName">Sri Harsha Joshi</h1>
+      <div class="intro-role" id="introRole">AI / ML Engineer</div>
+    </div>
+  </div>
+
+  <!-- Scene 2 — what I do -->
+  <div class="scene" data-anim="push" id="scene2">
+    <div class="scene-tag">I ship machine learning that <span class="em">runs in production.</span></div>
+    <div class="scene-sub">4+ years · research → real traffic</div>
+  </div>
+
+  <!-- Scene 3 — highlight reel -->
+  <div class="scene" data-anim="push" id="scene3">
+    <div class="reel">
+      <div class="reel-label">Selected work</div>
+      <div class="reel-item" data-reel="0">Real-time fraud detection<span class="stat">97.3% AUC · 1M+ txns / day</span></div>
+      <div class="reel-item" data-reel="1">MLOps &amp; inference<span class="stat">deploy 2 wks → 3 days · &lt;50ms</span></div>
+      <div class="reel-item" data-reel="2">LLM fine-tuning<span class="stat">−72% cost · same accuracy</span></div>
+    </div>
+  </div>
+
+  <!-- Scene 4 — close -->
+  <div class="scene" data-anim="push" id="scene4">
+    <div class="scene-tag"><span class="em">Open to work.</span></div>
+    <div class="scene-sub">Let's build something that stays up</div>
+  </div>
+
+  <button class="intro-skip" id="introSkip" type="button">Skip ↵</button>
+  <div class="intro-progress" id="introProgress"></div>
+</div>
+
+<div class="page-bg"><div class="photo"></div><div class="wash"></div></div>
+
+<div class="navwrap">
+  <header class="bar">
+    <div class="brand"><span class="dot"></span>Sri&nbsp;Harsha&nbsp;Joshi <span class="sub">// AI·ML</span></div>
+    <nav class="navlinks">
+      <a href="#about">Profile</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#stack">Stack</a>
+      <a href="#chat" class="ask" style="color: rgb(255, 255, 255)">Ask the System</a>
+    </nav>
+  </header>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-inner reveal">
+      <div class="headshot" id="heroPortrait">
+        <div class="hs-img"><img src="assets/portfolio/headshot.jpg" alt="Sri Harsha Joshi" /></div>
+        <span class="srings"><i></i><i></i><i></i></span>
+      </div>
+      <span class="eyebrow">AI / ML Engineer · Milwaukee, WI</span>
+      <h1>I ship machine learning that <span class="glow">runs in production.</span></h1>
+      <p class="lede">Not demos. Not notebooks that work once. I take models from research to a reliable service handling real traffic — and I own the part most people skip: latency, throughput, drift, and keeping it healthy six months later.</p>
+      <div><span class="status"><span class="led"></span>OPEN TO WORK · RELOCATION READY</span></div>
+      <div class="cta-row">
+        <a href="#chat" class="btn primary">Ask about my work →</a>
+        <button id="introBtn" class="btn" type="button"><span class="pic">▶</span>&nbsp;Hear my intro</button>
+        <a href="#projects" class="btn ghost">View projects</a>
+      </div>
+    </div>
+
+    <!-- telemetry strip -->
+    <div class="telemetry reveal">
+      <div class="tele-head"><span>LIVE&nbsp;TELEMETRY&nbsp;·&nbsp;CAREER&nbsp;CHANNEL</span><span class="stream">STREAMING</span></div>
+      <canvas class="spark" id="spark"></canvas>
+      <div class="metrics">
+        <div class="metric"><div class="num" data-target="1" data-suffix="M+">0</div><div class="lbl">Transactions scored / day</div></div>
+        <div class="metric"><div class="num" data-target="500" data-suffix="K+">0</div><div class="lbl">Predictions served / day</div></div>
+        <div class="metric"><div class="num" data-target="97.3" data-suffix="%" data-dec="1">0</div><div class="lbl">Peak fraud model AUC-ROC</div></div>
+        <div class="metric"><div class="num" data-prefix="&lt;" data-target="50" data-suffix="ms">0</div><div class="lbl">Inference latency</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHATBOT -->
+<section class="sec" id="chat">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Ask the System</span>
+      <h2>Ask me anything — I'll answer out loud.</h2>
+      <p>This assistant knows my full background and replies in my voice. Tap a question or type your own; turn on sound and you'll hear the answers spoken.</p>
+    </div>
+
+    <div class="chat-shell reveal">
+      <div class="chat-head">
+        <div class="av"><img src="assets/portfolio/headshot.jpg" alt="" /></div>
+        <div class="meta">
+          <div class="n">Sri Harsha — AI assistant</div>
+          <div class="s"><span class="led"></span>ONLINE · SPEAKS HIS ANSWERS</div>
+        </div>
+        <button id="voiceToggle" class="vbtn" aria-pressed="true" title="Voice on / off">🔊</button>
+      </div>
+      <div class="chat-log" id="log" aria-live="polite"></div>
+      <div class="chips" id="chips">
+        <button data-q="Walk me through your fraud detection system.">Fraud detection deep-dive</button>
+        <button data-q="What's your experience with MLOps?">MLOps experience</button>
+        <button data-q="Tell me about your work with LLMs and fine-tuning.">LLMs &amp; fine-tuning</button>
+        <button data-q="Tell me about your GitHub projects.">My projects</button>
+        <button data-q="Why should we hire you?">Why hire you?</button>
+        <button data-q="Are you open to relocating to San Francisco?">Relocation / SF</button>
+      </div>
+      <div class="chat-input">
+        <input id="q" type="text" placeholder="Ask about my experience…" autocomplete="off" />
+        <button id="send" aria-label="Send">Send</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Profile</span>
+      <h2>The work I actually care about happens after the model trains.</h2>
+    </div>
+    <div class="prose reveal">
+      <p>I'm an <strong>AI/ML engineer with 4+ years building production machine learning systems end to end</strong> — from the first prototype through scalable deployment and the long tail of performance tuning that keeps everything alive. I currently do this at <span class="hl">Assurant</span>, where I build real-time inference systems on AWS that serve hundreds of thousands of customers a day.</p>
+      <p>Most people stop at model accuracy. I think the harder, more interesting problems start there: getting a model to serve real traffic at low latency, watching for drift, wiring up automated retraining, and making sure the system stays healthy when nobody's looking at it. I've led MLOps and infrastructure work, cut deployment cycles from weeks to days, and mentored engineers from prototype all the way to production.</p>
+      <p>I work across <strong>real-time and streaming data, LLMs and fine-tuning, fraud and anomaly detection, and the MLOps automation</strong> that ties it together. I hold an <strong>M.S. in Computer Science from UW-Milwaukee</strong> and I'm <strong>AWS Machine Learning – Specialty certified</strong>. I'm based in Milwaukee and open to relocating, San Francisco included.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="sec" id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Deployed Systems</span>
+      <h2>Where I've shipped.</h2>
+      <p>Three roles, one throughline: take it from research to something running in production with real numbers attached.</p>
+    </div>
+
+    <div class="xp">
+      <div class="xp-card reveal">
+        <div class="xp-top">
+          <div class="xp-role">AI/ML Engineer · <span>Assurant</span></div>
+          <div class="xp-date">DEC 2024 — PRESENT</div>
+        </div>
+        <p class="xp-lead">I own real-time ML systems on AWS — building them, setting the MLOps standards the team works to, and modernizing the infrastructure underneath. A lot of my time goes to inference latency, cost, and security anomaly detection.</p>
+        <div class="xp-res">
+          <span class="chip">Churn prediction · <b>500K+</b> customers/day · <b>&lt;50ms</b></span>
+          <span class="chip">Deploy cycle <b>2 wks → 3 days</b> (MLflow, registry, A/B)</span>
+          <span class="chip">Cloud cost <b>−20%</b>, latency <b>−18%</b></span>
+          <span class="chip">Access anomaly engine · Llama 3 + QLoRA · incidents <b>−40%</b></span>
+          <span class="chip">Mentored <b>4</b> engineers · led ML design + reviews</span>
+        </div>
+      </div>
+
+      <div class="xp-card reveal">
+        <div class="xp-top">
+          <div class="xp-role">ML Engineer · <span>Bright Mind Technologies</span></div>
+          <div class="xp-date">JAN 2022 — MAY 2023</div>
+        </div>
+        <p class="xp-lead">I built and ran end-to-end ML pipelines for real-time feature engineering at scale, led a full on-prem to AWS migration with zero downtime, and got our serving latency way down.</p>
+        <div class="xp-res">
+          <span class="chip">Airflow + Kafka pipelines · <b>10M+</b> events/day</span>
+          <span class="chip">On-prem → AWS, zero downtime · iteration <b>−40%</b></span>
+          <span class="chip">p99 latency <b>280ms → 90ms</b></span>
+          <span class="chip">Drift detection + retraining · degradation → near-zero</span>
+          <span class="chip">Multi-modal recommender · engagement <b>+28%</b></span>
+        </div>
+      </div>
+
+      <div class="xp-card reveal">
+        <div class="xp-top">
+          <div class="xp-role">Software Developer, ML Focus · <span>Macro Software Solutions</span></div>
+          <div class="xp-date">MAY 2020 — DEC 2021</div>
+        </div>
+        <p class="xp-lead">Early in my career I shipped NLP and predictive-analytics models behind real products, and built the observability that kept them honest in production.</p>
+        <div class="xp-res">
+          <span class="chip">NLP ticket routing · fine-tuned BERT · misrouting <b>−22%</b></span>
+          <span class="chip">Predictive models behind a React dashboard · CSAT <b>+20pts</b></span>
+          <span class="chip">Model observability (ELK) · detection time <b>−35%</b></span>
+          <span class="chip"><b>3</b> ML projects on time · <b>$500K+</b> renewals</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="sec" id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Projects</span>
+      <h2>Open-source, end-to-end.</h2>
+      <p>Each one is a full pipeline, not a snippet — with the real metrics that came out of it. Tap any card to open the code on GitHub.</p>
+    </div>
+
+    <div class="proj-grid">
+      <a class="proj reveal" target="_blank" rel="noopener" href="https://github.com/harsha3131/streaming-fraud-detection">
+        <div class="idx">CH·01 — STREAMING</div>
+        <h3>Real-Time Fraud Detection</h3>
+        <div class="big">97.3%</div><div class="biglbl">AUC-ROC · 1M+ txns/day</div>
+        <p>A streaming pipeline scoring transactions at sub-100ms end-to-end. 120+ real-time features (velocity, behavioral, graph signals) via Feast, with drift-triggered retraining holding performance within 0.5% AUC over six months.</p>
+        <div class="stack"><span>Kafka</span><span>Spark Streaming</span><span>XGBoost</span><span>Feast</span><span>Evidently</span></div>
+        <span class="link">View repo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span>
+      </a>
+
+      <a class="proj reveal" target="_blank" rel="noopener" href="https://github.com/harsha3131/semantic-search-engine">
+        <div class="idx">CH·02 — RETRIEVAL</div>
+        <h3>Semantic Search &amp; Representation Learning</h3>
+        <div class="big">+22%</div><div class="biglbl">MRR@10 vs BM25 · 5M+ items</div>
+        <p>A dual-tower neural retrieval model trained with contrastive learning, reaching MRR@10 of 0.83 across 5M+ catalog items. An online-learning pipeline folds in real-time click signals via nightly retraining, lifting CTR 15% over three months.</p>
+        <div class="stack"><span>Sentence-BERT</span><span>Contrastive</span><span>Airflow</span><span>FAISS</span></div>
+        <span class="link">View repo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span>
+      </a>
+
+      <a class="proj reveal" target="_blank" rel="noopener" href="https://github.com/harsha3131/insurance-llm-finetuning">
+        <div class="idx">CH·03 — LLM·OPS</div>
+        <h3>LLM Fine-Tuning &amp; Deployment Pipeline</h3>
+        <div class="big">−72%</div><div class="biglbl">inference cost · same accuracy</div>
+        <p>An end-to-end fine-tuning pipeline with hyperparameter sweeps, checkpoint management, automated ROUGE/BERTScore eval and model-registry promotion — cutting iteration time 60%. The quantized model deploys to an auto-scaling SageMaker endpoint.</p>
+        <div class="stack"><span>HF PEFT</span><span>MLflow</span><span>Quantization</span><span>SageMaker</span></div>
+        <span class="link">View repo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span>
+      </a>
+    </div>
+
+    <div class="cta-row reveal" style="margin-top:26px;justify-content:center">
+      <a class="btn" target="_blank" rel="noopener" href="https://github.com/harsha3131">More on GitHub — github.com/harsha3131 →</a>
+    </div>
+  </div>
+</section>
+
+<!-- STACK -->
+<section class="sec" id="stack">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Instrument Stack</span>
+      <h2>What I build with.</h2>
+    </div>
+    <div class="skill-grid">
+      <div class="skill-cat reveal"><h4>Languages</h4><div class="tags"><span>Python</span><span>SQL</span><span>Java</span><span>Bash</span><span>JavaScript / TypeScript</span></div></div>
+      <div class="skill-cat reveal"><h4>ML &amp; Modeling</h4><div class="tags"><span>PyTorch</span><span>TensorFlow</span><span>scikit-learn</span><span>XGBoost</span><span>LightGBM</span><span>Transformers / Sentence-BERT</span><span>Anomaly detection</span></div></div>
+      <div class="skill-cat reveal"><h4>Sequential &amp; Streaming</h4><div class="tags"><span>Time-series forecasting</span><span>Real-time features</span><span>Apache Kafka</span><span>Spark Structured Streaming</span><span>Feast</span></div></div>
+      <div class="skill-cat reveal"><h4>MLOps &amp; Deployment</h4><div class="tags"><span>MLflow</span><span>Weights &amp; Biases</span><span>Airflow</span><span>Docker</span><span>Kubernetes</span><span>CI/CD</span><span>Model registry</span><span>A/B testing</span></div></div>
+      <div class="skill-cat reveal"><h4>Cloud · AWS</h4><div class="tags"><span>SageMaker</span><span>Bedrock</span><span>Lambda</span><span>EC2</span><span>S3</span><span>RDS</span><span>Step Functions</span><span>CloudWatch</span><span>Terraform</span></div></div>
+      <div class="skill-cat reveal"><h4>Data &amp; Vector Stores</h4><div class="tags"><span>PostgreSQL</span><span>MySQL</span><span>MongoDB</span><span>Cassandra</span><span>Elasticsearch</span><span>Redis</span><span>Pinecone</span><span>FAISS</span><span>pgvector</span></div></div>
+      <div class="skill-cat reveal"><h4>Observability</h4><div class="tags"><span>Evidently AI</span><span>Prometheus</span><span>Grafana</span><span>Datadog</span><span>CloudWatch</span></div></div>
+      <div class="skill-cat reveal"><h4>Engineering</h4><div class="tags"><span>REST / GraphQL APIs</span><span>Spring Boot</span><span>Microservices</span><span>TDD / BDD</span><span>Agile / Scrum</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="reveal">
+        <span class="eyebrow">Channel Open</span>
+        <h2>Let's build something that <span class="glow">stays up.</span></h2>
+        <p class="sub">I'm in an active search for AI/ML and software engineering roles. Open to relocation. The fastest way to reach me is below.</p>
+      </div>
+      <div class="links reveal">
+        <a class="lk" href="mailto:sriharshajoshi31@gmail.com"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="t">Email</span><span class="v">sriharshajoshi31@gmail.com</span></a>
+        <a class="lk" href="tel:+14145956127"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg></span><span class="t">Phone</span><span class="v">+1 (414) 595-6127</span></a>
+        <a class="lk" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/shj3103/"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zM8.34 18.34V9.99H5.67v8.35h2.67zM7 8.81a1.55 1.55 0 1 0 0-3.1 1.55 1.55 0 0 0 0 3.1zm11.34 9.53v-4.93c0-2.37-1.27-3.47-2.96-3.47-1.37 0-1.98.75-2.32 1.28V9.99h-2.67c.04.75 0 8.35 0 8.35h2.67v-4.66c0-.24.02-.48.09-.65.19-.48.63-.98 1.37-.98.96 0 1.35.73 1.35 1.81v4.48h2.47z"/></svg></span><span class="t">LinkedIn</span><span class="v">in/shj3103</span></a>
+        <a class="lk" target="_blank" rel="noopener" href="https://github.com/harsha3131"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.37-3.37-1.37-.46-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05A9.4 9.4 0 0 1 12 6.84c.85 0 1.71.12 2.51.34 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9v2.81c0 .27.18.59.69.49A10.02 10.02 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg></span><span class="t">GitHub</span><span class="v">github.com/harsha3131</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><div class="f">SRI HARSHA JOSHI · AI/ML ENGINEER · MILWAUKEE, WI · OPEN TO RELOCATION · © 2026</div></div>
+</footer>
+
+<script src="portfolio.js"></script>
+
+<div id="tweaks-root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="tweaks-app.jsx"></script>
+</body>
+</html>
